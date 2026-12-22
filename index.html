@@ -1,1 +1,78 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>zusdd سکه</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:sans-serif;color:#fff;user-select:none;text-align:center}
+body{background:radial-gradient(circle at 50% 45%,#1f7a6d,#082b2a 75%);display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#top{padding-top:24px}
+#s{font-size:56px;font-weight:bold;color:#ffd55a;direction:ltr}
+#coin{width:min(68vw,42vh);aspect-ratio:1;border-radius:50%;border:14px double #a86b00;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc327 45%,#e08e00);color:#8a5200;font-size:min(32vw,19vh);font-weight:900;box-shadow:0 14px 0 #7a4c00,0 0 60px #ffd55a66;touch-action:none;transition:transform .07s}
+#coin.down{transform:scale(.93)}
+#bottom{width:86%;padding-bottom:28px}
+#track{height:14px;border-radius:9px;background:#0006;overflow:hidden;margin:10px 0}
+#fill{height:100%;background:#5df2c2}
+.f{position:fixed;font-size:30px;font-weight:bold;pointer-events:none;animation:up .7s forwards}
+@keyframes up{to{transform:translateY(-90px);opacity:0}}
+</style>
+</head>
+<body>
+<div id="top"><div>ستاسو سکې</div><div id="s">0</div><div id="lv"></div></div>
+<button id="coin" aria-label="سکه">Z</button>
+<div id="bottom">
+  <div>⚡ انرژي: <b id="e"></b></div>
+  <div id="track"><div id="fill"></div></div>
+  <small>دا د ساتېرۍ نمرې دي، ریښتینې پیسې نه دي.</small>
+</div>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const $ = id => document.getElementById(id), MAX = 500;
+let score = 0, energy = MAX, time = Date.now();
+try {
+  const d = JSON.parse(localStorage.getItem('zcoin'));
+  if (d) { score = d.score; energy = d.energy; time = d.time; }
+} catch (e) {}
 
+function level() { return 1 + Math.floor(score / 1000); }
+
+function show() {
+  $('s').textContent = score.toLocaleString('en');
+  $('e').textContent = Math.floor(energy) + ' / ' + MAX;
+  $('fill').style.width = energy / MAX * 100 + '%';
+  $('lv').textContent = 'کچه ' + level() + ' · هر ټک +' + level();
+}
+
+function save() {
+  try { localStorage.setItem('zcoin', JSON.stringify({ score, energy, time })); } catch (e) {}
+}
+
+function refill() {
+  const now = Date.now();
+  energy = Math.min(MAX, energy + (now - time) / 1000);
+  time = now; show(); save();
+}
+
+$('coin').addEventListener('pointerdown', ev => {
+  if (energy < 1) return;
+  const n = level();
+  energy -= 1; score += n;
+  const f = document.createElement('div');
+  f.className = 'f'; f.textContent = '+' + n; f.dir = 'ltr';
+  f.style.left = ev.clientX - 12 + 'px'; f.style.top = ev.clientY - 30 + 'px';
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 700);
+  $('coin').classList.add('down');
+  setTimeout(() => $('coin').classList.remove('down'), 80);
+  if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+  show(); save();
+});
+
+refill();
+setInterval(refill, 1000);
+</script>
+</body>
+</html>
