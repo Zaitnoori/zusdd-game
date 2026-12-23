@@ -1,1 +1,5 @@
-tonconnect-manifest.json
+{
+  "url": "https://zaitnoori.github.io/zusdd-game/",
+  "name": "ZUSDD Game",
+  "iconUrl": "https://zaitnoori.github.io/zusdd-game/coin.png"
+}
