@@ -74,5 +74,12 @@ $('coin').addEventListener('pointerdown', ev => {
 refill();
 setInterval(refill, 1000);
 </script>
-</body>
+</body><div id="ton-connect" style="position:fixed;top:8px;left:8px;z-index:10"></div>
+<script src="https://unpkg.com/@tonconnect/ui@2.1.0/dist/tonconnect-ui.min.js"></script>
+<script>
+new TON_CONNECT_UI.TonConnectUI({
+  manifestUrl: 'https://zaitnoori.github.io/zusdd-game/tonconnect-manifest.json',
+  buttonRootId: 'ton-connect'
+});
+</script>
 </html>
