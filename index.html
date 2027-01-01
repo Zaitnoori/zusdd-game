@@ -28,12 +28,12 @@ nav button{background:none;border:0;color:#b6cbc5;font-size:12px;padding:5px}nav
 <header><div class="brand">🟢 ZUSDD COIN</div><div id="ton-connect"></div></header>
 <main>
 <section id="home" class="page active">
-  <div class="card"><div class="label">Your Total Points</div><div class="balance" id="balance">656</div><div class="sub">ZUSDD GAME POINTS</div></div>
+  <div class="card"><div class="label">Demo Game Points</div><div class="balance" id="balance">656</div><div class="sub">DEMO POINTS · NOT A TOKEN</div></div>
   <div class="coin-wrap"><button class="coin" id="coin" aria-label="Tap the coin"><svg viewBox="72 72 880 880"><circle cx="512" cy="512" r="440" fill="#1f9d6b"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><circle cx="512" cy="512" r="370" stroke-width="28"/><path stroke-width="72" d="M382 352H642L382 672H642M512 264V352M512 672V760"/></g></svg></button></div>
   <div class="card"><div class="energy-head"><b>⚡ Energy</b><b dir="ltr" id="energy">500 / 500</b></div><div class="track"><div class="fill" id="energyFill"></div></div><div class="small" id="tapInfo">Each tap +1 point</div></div>
-  <div class="grid"><div class="stat"><span class="small">Mining Status</span><b id="mineStatus">Off</b></div><div class="stat"><span class="small">Mining Earnings</span><b id="mineRate">0 / sec</b></div></div>
+  <div class="grid"><div class="stat"><span class="small">Demo Mining Status</span><b id="mineStatus">Off</b></div><div class="stat"><span class="small">Demo Points Rate</span><b id="mineRate">0 / sec</b></div></div>
   <button class="btn gold" id="mineBtn">▶ Start Mining</button>
-  <div class="notice">Note: These are game points, not real ZUSDD tokens or monetary value.</div>
+  <div class="notice">DEMO ONLY: Mining is simulated in your browser. Points have no cash value and are not real ZUSDD tokens. No blockchain mining or token rewards are happening.</div>
 </section>
 <section id="earn" class="page">
   <div class="section-title">🎁 Daily Rewards</div>
@@ -42,16 +42,16 @@ nav button{background:none;border:0;color:#b6cbc5;font-size:12px;padding:5px}nav
   <div class="item"><div><strong>Turbo Mode</strong><span>Double tap points for 60 seconds</span></div><button class="btn" id="turboBtn">Activate · 100</button></div>
   <div class="item"><div><strong>Energy Recharge</strong><span>Restore energy to 500</span></div><button class="btn" id="rechargeBtn">Buy · 50</button></div>
   <div class="item"><div><strong>Mining Boost</strong><span>Earn 2 points per second for 10 minutes</span></div><button class="btn" id="boostBtn">Activate · 200</button></div>
-  <div class="notice">Boosters use in-game points in this browser. Rewards and transfers are not guaranteed without server verification.</div>
+  <div class="notice">DEMO ONLY: Boosters and rewards are calculated in this browser. They do not create real tokens or guarantee payouts.</div>
 </section>
 <section id="friends" class="page">
   <div class="section-title">👥 Invite Friends</div>
-  <div class="card"><div class="balance" style="font-size:34px">+50</div><div class="label">Game points for each verified friend</div><p class="small">Share your Telegram invite link. Rewards are currently demo-only; real referral verification requires a backend.</p><button class="btn gold" id="shareBtn">🔗 Share Invite Link</button><button class="btn dark" id="copyBtn">Copy Invite Link</button><div class="small" id="refLink"></div></div>
+  <div class="card"><div class="balance" style="font-size:34px">+50</div><div class="label">Game points for each verified friend</div><p class="small">Share your Telegram invite link. Referral rewards are demo-only and are not verified by a server.</p><button class="btn gold" id="shareBtn">🔗 Share Invite Link</button><button class="btn dark" id="copyBtn">Copy Invite Link</button><div class="small" id="refLink"></div></div>
 </section>
 <section id="wallet" class="page">
   <div class="section-title">👛 Wallet</div>
   <div class="card"><div class="label">TON Wallet Connection</div><p class="small">Connect your TON wallet using TonConnect. The connect button is at the top of the page.</p><div id="walletState">Wallet not connected.</div></div>
-  <div class="notice">Withdrawals and real ZUSDD token transfers are not available until an official smart contract, secure backend, ownership verification, and transfer rules are implemented and tested. Do not treat game points as money.</div>
+  <div class="notice">DEMO MODE: Withdrawals and real ZUSDD transfers are disabled. A deployed and audited token contract, secure backend, server-side Telegram verification, and tested payout controls are required before real withdrawals can be enabled. Game points are not money.</div>
 </section>
 </main>
 <nav><button class="active" data-page="home"><span>🏠</span>Home</button><button data-page="earn"><span>🎁</span>Earn</button><button data-page="friends"><span>👥</span>Friends</button><button data-page="wallet"><span>👛</span>Wallet</button></nav>
@@ -63,8 +63,8 @@ try{const old=JSON.parse(localStorage.getItem(STORE));if(old&&typeof old==='obje
 state.energy=Math.max(0,Math.min(MAX,state.energy));
 let lastFrame=Date.now();
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
-function show(){ $('balance').textContent=Math.floor(state.score).toLocaleString('en');$('energy').textContent=Math.floor(state.energy)+' / '+MAX;$('energyFill').style.width=(state.energy/MAX*100)+'%';$('mineStatus').textContent=state.mining?'Active':'Off';$('mineRate').textContent=state.mining?(state.boostUntil>Date.now()?2:1)+' / sec':'0 / sec';$('mineBtn').textContent=state.mining?'■ Stop Mining':'▶ Start Mining';$('tapInfo').textContent='Each tap +'+(state.turboUntil>Date.now()?2:1)+' points';$('dailyInfo').textContent=state.lastDay===new Date().toDateString()?'Today’s reward has been claimed.':'Today’s reward is available.';$('dailyBtn').disabled=state.lastDay===new Date().toDateString();}
-function tick(){const now=Date.now(),dt=Math.min(5,(now-lastFrame)/1000);lastFrame=now;state.energy=Math.min(MAX,state.energy+dt*1);if(state.mining&&state.energy>=dt){const rate=state.boostUntil>now?2:1;state.score+=dt*rate;state.energy=Math.max(0,state.energy-dt);}else if(state.energy<dt)state.mining=false;show();save();}
+function show(){ $('balance').textContent=Math.floor(state.score).toLocaleString('en');$('energy').textContent=Math.floor(state.energy)+' / '+MAX;$('energyFill').style.width=(state.energy/MAX*100)+'%';$('mineStatus').textContent=state.mining?'Demo Active':'Off';$('mineRate').textContent=state.mining?(state.boostUntil>Date.now()?2:1)+' demo pts/sec':'0';$('mineBtn').textContent=state.mining?'■ Stop Demo Mining':'▶ Start Demo Mining';$('tapInfo').textContent='Each tap +'+(state.turboUntil>Date.now()?2:1)+' points';$('dailyInfo').textContent=state.lastDay===new Date().toDateString()?'Today’s reward has been claimed.':'Today’s reward is available.';$('dailyBtn').disabled=state.lastDay===new Date().toDateString();}
+function tick(){const now=Date.now(),dt=Math.min(5,(now-lastFrame)/1000);lastFrame=now;if(state.mining){if(state.energy>=dt){const rate=state.boostUntil>now?2:1;state.score+=dt*rate;state.energy=Math.max(0,state.energy-dt);}else{state.energy=0;state.mining=false;}}else{state.energy=Math.min(MAX,state.energy+dt*2);}show();save();}
 function popup(x,y,n){const f=document.createElement('div');f.className='float';f.textContent='+'+n;f.style.left=x+'px';f.style.top=y+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),700);}
 $('coin').addEventListener('pointerdown',e=>{if(state.energy<1)return;const n=state.turboUntil>Date.now()?2:1;state.energy-=1;state.score+=n;popup(e.clientX-10,e.clientY-20,n);if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');show();save();});
 $('mineBtn').onclick=()=>{state.mining=!state.mining;state.last=Date.now();show();save();};
