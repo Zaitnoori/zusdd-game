@@ -2,84 +2,88 @@
 <html lang="ps" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>zusdd سکه</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#082b2a">
+<title>ZUSDD Coin · Game v2</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;font-family:sans-serif;color:#fff;user-select:none;text-align:center}
-body{background:radial-gradient(circle at 50% 45%,#1f7a6d,#082b2a 75%);display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-#top{padding-top:24px}
-#s{font-size:56px;font-weight:bold;color:#ffd55a;direction:ltr}
-#coin{width:min(68vw,42vh);aspect-ratio:1;border-radius:50%;border:14px double #a86b00;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc327 45%,#e08e00);color:#8a5200;font-size:min(32vw,19vh);font-weight:900;box-shadow:0 14px 0 #7a4c00,0 0 60px #ffd55a66;touch-action:none;transition:transform .07s}
-#coin.down{transform:scale(.93)}
-#bottom{width:86%;padding-bottom:28px}
-#track{height:14px;border-radius:9px;background:#0006;overflow:hidden;margin:10px 0}
-#fill{height:100%;background:#5df2c2}
-.f{position:fixed;font-size:30px;font-weight:bold;pointer-events:none;animation:up .7s forwards}
-@keyframes up{to{transform:translateY(-90px);opacity:0}}
+:root{--bg:#082b2a;--panel:#10443e;--green:#20a477;--mint:#5df2c2;--gold:#ffd55a;--muted:#a9c4bd;--red:#ef514b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,sans-serif;color:#fff}
+body{background:radial-gradient(circle at 50% 20%,#17675b,var(--bg) 70%);padding:14px 14px 90px;text-align:center;user-select:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 18px}
+.brand{font-weight:800;font-size:20px;letter-spacing:.5px}.wallet{border:1px solid #ffffff44;background:#071e1c;color:#fff;border-radius:22px;padding:10px 13px;font-size:12px;max-width:48%;overflow:hidden;text-overflow:ellipsis}
+.card{background:#ffffff0c;border:1px solid #ffffff20;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 8px 26px #001b1840}
+.label{color:var(--muted);font-size:14px}.balance{font-size:48px;font-weight:850;color:var(--gold);direction:ltr;line-height:1.2}.sub{color:#d0e1dc;font-size:14px;margin-top:4px}
+.coin-wrap{display:grid;place-items:center;margin:24px auto 18px}.coin{width:min(66vw,280px);aspect-ratio:1;border:0;border-radius:50%;background:radial-gradient(circle at 35% 25%,#42c58c,#13875d 70%);box-shadow:0 0 0 10px #20a47755,0 14px 0 #07533c,0 0 55px #34d49b44;touch-action:manipulation;transition:transform .08s;display:grid;place-items:center}.coin:active{transform:scale(.95)}.coin svg{width:76%;height:76%}
+.energy-head,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.energy-head{font-size:14px}.track{height:13px;border-radius:20px;background:#0005;overflow:hidden;margin:12px 0}.fill{height:100%;width:100%;background:linear-gradient(90deg,#45e9ba,#9af6d8);transition:width .2s}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:750;color:#062c24;background:var(--mint);width:100%;margin-top:9px}.btn.gold{background:var(--gold)}.btn.dark{background:#173b35;color:#fff;border:1px solid #ffffff2c}.btn:disabled{opacity:.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#092c28;border:1px solid #ffffff1c;border-radius:15px;padding:13px 8px}.stat b{display:block;color:var(--gold);font-size:21px;direction:ltr}.section-title{text-align:right;font-size:18px;font-weight:800;margin:22px 4px 8px}.small{font-size:12px;color:var(--muted);line-height:1.7}.item{display:flex;align-items:center;justify-content:space-between;text-align:right;gap:10px;background:#092c28;border-radius:14px;padding:12px;margin-top:8px}.item strong{display:block}.item span{font-size:12px;color:var(--muted)}.item button{width:auto;min-width:92px;margin:0;padding:9px 12px;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#061f1d;border-top:1px solid #ffffff22;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:#b6cbc5;font-size:12px;padding:5px}nav button.active{color:var(--gold);font-weight:800}nav span{display:block;font-size:19px;margin-bottom:2px}
+.page{display:none}.page.active{display:block}.notice{background:#5a4a142e;border:1px solid #ffd55a55;border-radius:12px;padding:10px;color:#f8e4a0;font-size:12px;line-height:1.7;margin-top:12px}
+#ton-connect{display:flex;justify-content:flex-start;max-width:48%}.float{position:fixed;pointer-events:none;color:var(--gold);font-weight:900;font-size:24px;animation:rise .7s forwards;z-index:10}@keyframes rise{to{transform:translateY(-75px);opacity:0}}
 </style>
 </head>
 <body>
-<div id="top"><div>ستاسو سکې</div><div id="s">0</div><div id="lv"></div></div>
-<button id="coin" aria-label="سکه" style="border:0;padding:0;background:none;box-shadow:none"><svg viewBox="72 72 880 880" width="100%" height="100%"><circle cx="512" cy="512" r="440" fill="#1f9d6b"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><circle cx="512" cy="512" r="370" stroke-width="28"/><path stroke-width="72" d="M382 352H642L382 672H642M512 264V352M512 672V760"/></g></svg></button>
-<div id="bottom">
-  <div>⚡ انرژي: <b id="e"></b></div>
-  <div id="track"><div id="fill"></div></div>
-  <small>دا د ساتېرۍ نمرې دي، ریښتینې پیسې نه دي.</small>
-</div>
+<header><div class="brand">🟢 ZUSDD COIN</div><div id="ton-connect"></div></header>
+<main>
+<section id="home" class="page active">
+  <div class="card"><div class="label">ستاسو ټولې نمرې</div><div class="balance" id="balance">656</div><div class="sub">ZUSDD GAME POINTS</div></div>
+  <div class="coin-wrap"><button class="coin" id="coin" aria-label="سکه ټچ کړئ"><svg viewBox="72 72 880 880"><circle cx="512" cy="512" r="440" fill="#1f9d6b"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><circle cx="512" cy="512" r="370" stroke-width="28"/><path stroke-width="72" d="M382 352H642L382 672H642M512 264V352M512 672V760"/></g></svg></button></div>
+  <div class="card"><div class="energy-head"><b>⚡ انرژي</b><b dir="ltr" id="energy">500 / 500</b></div><div class="track"><div class="fill" id="energyFill"></div></div><div class="small" id="tapInfo">هر ټچ +1 نمره</div></div>
+  <div class="grid"><div class="stat"><span class="small">Mining حالت</span><b id="mineStatus">بند</b></div><div class="stat"><span class="small">Mining عاید</span><b id="mineRate">0 / ثانیه</b></div></div>
+  <button class="btn gold" id="mineBtn">▶ Mining پیل کړئ</button>
+  <div class="notice">یادونه: دا اوس د لوبې نمرې دي، نه حقیقي ZUSDD ټوکنونه او نه د پیسو ارزښت.</div>
+</section>
+<section id="earn" class="page">
+  <div class="section-title">🎁 ورځني انعامونه</div>
+  <div class="card"><div class="label">هره ورځ د لوبې انعام</div><div class="balance" style="font-size:34px">+100</div><button class="btn gold" id="dailyBtn">ورځنی انعام واخله</button><div class="small" id="dailyInfo"></div></div>
+  <div class="section-title">🚀 Boosters</div>
+  <div class="item"><div><strong>Turbo Mode</strong><span>د 60 ثانیو لپاره د ټچ نمرې دوه چنده</span></div><button class="btn" id="turboBtn">فعالول · 100</button></div>
+  <div class="item"><div><strong>Energy Recharge</strong><span>انرژي بېرته 500 ته رسوي</span></div><button class="btn" id="rechargeBtn">اخیستل · 50</button></div>
+  <div class="item"><div><strong>Mining Boost</strong><span>د 10 دقیقو لپاره 2 نمرې / ثانیه</span></div><button class="btn" id="boostBtn">فعالول · 200</button></div>
+  <div class="notice">Boosters د دې براوزر د لوبې نمرې کاروي. د سرور له تایید پرته د انعامونو انتقال یا تضمین نه کوي.</div>
+</section>
+<section id="friends" class="page">
+  <div class="section-title">👥 ملګري راوبلئ</div>
+  <div class="card"><div class="balance" style="font-size:34px">+50</div><div class="label">د هر تایید شوي ملګري لپاره د لوبې نمرې</div><p class="small">خپل د Telegram بلنې لینک شریک کړئ. انعامونه تر اوسه یوازې د ډیمو بڼه لري؛ حقیقي Referral تایید Backend ته اړتیا لري.</p><button class="btn gold" id="shareBtn">🔗 د بلنې لینک شریکول</button><button class="btn dark" id="copyBtn">لینک کاپي کول</button><div class="small" id="refLink"></div></div>
+</section>
+<section id="wallet" class="page">
+  <div class="section-title">👛 Wallet</div>
+  <div class="card"><div class="label">TON Wallet اتصال</div><p class="small">خپل TON wallet د TonConnect له لارې ونښلوئ. د اتصال تڼۍ د پاڼې په سر کې ده.</p><div id="walletState">Wallet لا نه دی نښلول شوی.</div></div>
+  <div class="notice">Withdraw او د حقیقي ZUSDD ټوکن انتقال تر هغه نه فعالېږي چې رسمي Smart Contract، خوندي Backend، د مالکیت تایید او د انتقال قواعد جوړ او وازمویل شي. د نمرې Balance د پیسو په توګه مه ګڼئ.</div>
+</section>
+</main>
+<nav><button class="active" data-page="home"><span>🏠</span>کور</button><button data-page="earn"><span>🎁</span>Earn</button><button data-page="friends"><span>👥</span>ملګري</button><button data-page="wallet"><span>👛</span>Wallet</button></nav>
 <script>
-const tg = window.Telegram && window.Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); }
-const $ = id => document.getElementById(id), MAX = 500;
-let score = 0, energy = MAX, time = Date.now();
-try {
-  const d = JSON.parse(localStorage.getItem('zcoin'));
-  if (d) { score = d.score; energy = d.energy; time = d.time; }
-} catch (e) {}
-
-function level() { return 1 + Math.floor(score / 1000); }
-
-function show() {
-  $('s').textContent = score.toLocaleString('en');
-  $('e').textContent = Math.floor(energy) + ' / ' + MAX;
-  $('fill').style.width = energy / MAX * 100 + '%';
-  $('lv').textContent = 'کچه ' + level() + ' · هر ټک +' + level();
-}
-
-function save() {
-  try { localStorage.setItem('zcoin', JSON.stringify({ score, energy, time })); } catch (e) {}
-}
-
-function refill() {
-  const now = Date.now();
-  energy = Math.min(MAX, energy + (now - time) / 1000);
-  time = now; show(); save();
-}
-
-$('coin').addEventListener('pointerdown', ev => {
-  if (energy < 1) return;
-  const n = level();
-  energy -= 1; score += n;
-  const f = document.createElement('div');
-  f.className = 'f'; f.textContent = '+' + n; f.dir = 'ltr';
-  f.style.left = ev.clientX - 12 + 'px'; f.style.top = ev.clientY - 30 + 'px';
-  document.body.appendChild(f);
-  setTimeout(() => f.remove(), 700);
-  $('coin').classList.add('down');
-  setTimeout(() => $('coin').classList.remove('down'), 80);
-  if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-  show(); save();
-});
-
-refill();
-setInterval(refill, 1000);
+const tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand();if(tg.setHeaderColor)tg.setHeaderColor('#082b2a');}
+const $=id=>document.getElementById(id),MAX=500,STORE='zcoin';
+let state={score:656,energy:MAX,last:Date.now(),mining:false,lastDay:'',turboUntil:0,boostUntil:0};
+try{const old=JSON.parse(localStorage.getItem(STORE));if(old&&typeof old==='object'){state={...state,...old};if(!Number.isFinite(state.score))state.score=656;if(!Number.isFinite(state.energy))state.energy=MAX;if(!Number.isFinite(state.last))state.last=Date.now();}}catch(e){}
+state.energy=Math.max(0,Math.min(MAX,state.energy));
+let lastFrame=Date.now();
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
+function show(){ $('balance').textContent=Math.floor(state.score).toLocaleString('en');$('energy').textContent=Math.floor(state.energy)+' / '+MAX;$('energyFill').style.width=(state.energy/MAX*100)+'%';$('mineStatus').textContent=state.mining?'فعال':'بند';$('mineRate').textContent=state.mining?(state.boostUntil>Date.now()?2:1)+' / ثانیه':'0 / ثانیه';$('mineBtn').textContent=state.mining?'■ Mining بند کړئ':'▶ Mining پیل کړئ';$('tapInfo').textContent='هر ټچ +'+(state.turboUntil>Date.now()?2:1)+' نمرې';$('dailyInfo').textContent=state.lastDay===new Date().toDateString()?'د نن ورځې انعام اخیستل شوی.':'د نن ورځې انعام لا نه دی اخیستل شوی.';$('dailyBtn').disabled=state.lastDay===new Date().toDateString();}
+function tick(){const now=Date.now(),dt=Math.min(5,(now-lastFrame)/1000);lastFrame=now;state.energy=Math.min(MAX,state.energy+dt*1);if(state.mining&&state.energy>=dt){const rate=state.boostUntil>now?2:1;state.score+=dt*rate;state.energy=Math.max(0,state.energy-dt);}else if(state.energy<dt)state.mining=false;show();save();}
+function popup(x,y,n){const f=document.createElement('div');f.className='float';f.textContent='+'+n;f.style.left=x+'px';f.style.top=y+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),700);}
+$('coin').addEventListener('pointerdown',e=>{if(state.energy<1)return;const n=state.turboUntil>Date.now()?2:1;state.energy-=1;state.score+=n;popup(e.clientX-10,e.clientY-20,n);if(tg&&tg.HapticFeedback)tg.HapticFeedback.impactOccurred('light');show();save();});
+$('mineBtn').onclick=()=>{state.mining=!state.mining;state.last=Date.now();show();save();};
+$('dailyBtn').onclick=()=>{const day=new Date().toDateString();if(state.lastDay===day)return;state.score+=100;state.lastDay=day;show();save();};
+function spend(n){if(state.score<n){alert('کافي نمرې نه لرئ.');return false;}state.score-=n;return true;}
+$('turboBtn').onclick=()=>{if(!spend(100))return;state.turboUntil=Date.now()+60000;show();save();};
+$('rechargeBtn').onclick=()=>{if(!spend(50))return;state.energy=MAX;show();save();};
+$('boostBtn').onclick=()=>{if(!spend(200))return;state.boostUntil=Date.now()+600000;show();save();};
+function invite(){const user=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;const bot='ZUSDD_bot';return 'https://t.me/'+bot+'?start=ref_'+(user?user.id:'guest');}
+$('shareBtn').onclick=()=>{const url=invite();if(tg&&tg.openTelegramLink)tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent('راسره د ZUSDD Game لوبه وکړئ!'));else if(navigator.share)navigator.share({title:'ZUSDD Game',url});else navigator.clipboard&&navigator.clipboard.writeText(url);};
+$('copyBtn').onclick=()=>{const url=invite();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>$('refLink').textContent='لینک کاپي شو: '+url).catch(()=>$('refLink').textContent=url);}else $('refLink').textContent=url;};
+$('refLink').textContent=invite();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active');});
+show();setInterval(tick,1000);
 </script>
-</body><div id="ton-connect" style="position:fixed;top:8px;left:8px;z-index:10"></div>
+<div id="ton-connect" style="position:fixed;top:8px;left:8px;z-index:10"></div>
 <script src="https://unpkg.com/@tonconnect/ui@2.1.0/dist/tonconnect-ui.min.js"></script>
 <script>
-new TON_CONNECT_UI.TonConnectUI({
-  manifestUrl: 'https://zaitnoori.github.io/zusdd-game/tonconnect-manifest.json',
-  buttonRootId: 'ton-connect'
-});
+try{if(window.TON_CONNECT_UI){const tonUI=new TON_CONNECT_UI.TonConnectUI({manifestUrl:'https://zaitnoori.github.io/zusdd-game/tonconnect-manifest.json',buttonRootId:'ton-connect'});tonUI.onStatusChange(wallet=>{$('walletState').textContent=wallet?'Wallet وصل شو: '+wallet.account.address.slice(0,8)+'…'+wallet.account.address.slice(-6):'Wallet لا نه دی نښلول شوی.';});}}catch(e){$('walletState').textContent='Wallet اتصال اوس مهال نه دی چمتو.';}
 </script>
+</body>
 </html>
