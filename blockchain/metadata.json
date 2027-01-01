@@ -1,0 +1,6 @@
+{
+  "name": "ZUSDD",
+  "symbol": "ZUSDD",
+  "description": "ZUSDD fixed-supply test token on TON. Testnet asset; not a USD-backed stablecoin or redeemable value.",
+  "decimals": "9"
+}
